@@ -94,7 +94,13 @@ sub _from_line {
 
   my $fromtime = localtime;
   $fromtime =~ s/(:\d\d) \S+ (\d{4})$/$1 $2/;  # strip timezone.
-  return "From $envelope->{from}  $fromtime\n";
+
+  # A line break in the sender would end the From_ line early, and the rest of
+  # the address would be read as part of the message.
+  my $from = $envelope->{from};
+  $from =~ s/[\r\n]+/ /g if defined $from;
+
+  return "From $from  $fromtime\n";
 }
 
 sub _getlock {

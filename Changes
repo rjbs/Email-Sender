@@ -1,6 +1,13 @@
 Revision history for Email-Sender
 
 {{$NEXT}}
+        - the Mbox transport now replaces line breaks in the envelope sender
+          with a space; previously, they could add lines to the top of the
+          delivered message
+        - require Email::Simple 2.220, which includes the fix for
+          CVE-2026-120599; without it, a bare CR in a header value could add
+          recipients to a message passed to Email::Sender::Simple as a string,
+          or add headers to a message delivered by the Maildir transport
 
 2.603     2026-09-21 11:24:06-04:00 America/New_York
         - Just re-issued to correct the CVE identifier for the issue fixed in

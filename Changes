@@ -1,6 +1,8 @@
 Revision history for Email-Sender
 
 {{$NEXT}}
+
+2.604     2026-12-27 18:29:10-05:00 America/New_York
         - the Mbox transport now replaces line breaks in the envelope sender
           with a space; previously, they could add lines to the top of the
           delivered message
